@@ -1,0 +1,690 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Poppy Playtime - Fun Fan Page!</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Bubblegum+Sans&family=Creepster&display=swap');
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    /* ===== CALM PAGE ===== */
+    body {
+      font-family: 'Bubblegum Sans', cursive;
+      background: linear-gradient(135deg, #fce4ec, #f8bbd0, #f48fb1);
+      min-height: 100vh;
+      overflow-x: hidden;
+      cursor: default;
+    }
+
+    .calm-page {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      min-height: 100vh;
+      padding: 40px 20px;
+      transition: opacity 0.1s;
+    }
+
+    .title {
+      font-size: 3.5rem;
+      color: #ad1457;
+      text-shadow: 3px 3px 0 #f48fb1;
+      text-align: center;
+      margin-bottom: 10px;
+      animation: bounce 2s ease-in-out infinite;
+    }
+
+    .subtitle {
+      font-size: 1.4rem;
+      color: #c2185b;
+      margin-bottom: 40px;
+      text-align: center;
+    }
+
+    @keyframes bounce {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-10px); }
+    }
+
+    /* Cute floating stars */
+    .stars {
+      position: fixed;
+      top: 0; left: 0;
+      width: 100%; height: 100%;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .star {
+      position: absolute;
+      font-size: 1.5rem;
+      animation: float 4s ease-in-out infinite;
+      opacity: 0.6;
+    }
+
+    @keyframes float {
+      0%, 100% { transform: translateY(0) rotate(0deg); }
+      50% { transform: translateY(-20px) rotate(180deg); }
+    }
+
+    /* Characters grid */
+    .characters {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 25px;
+      max-width: 900px;
+      width: 100%;
+      z-index: 1;
+      margin-bottom: 40px;
+    }
+
+    .char-card {
+      background: white;
+      border-radius: 20px;
+      padding: 25px;
+      text-align: center;
+      box-shadow: 0 8px 25px rgba(233, 30, 99, 0.15);
+      transition: transform 0.3s, box-shadow 0.3s;
+      cursor: pointer;
+    }
+
+    .char-card:hover {
+      transform: translateY(-5px) scale(1.03);
+      box-shadow: 0 12px 35px rgba(233, 30, 99, 0.25);
+    }
+
+    .char-icon {
+      font-size: 4rem;
+      margin-bottom: 10px;
+      display: block;
+    }
+
+    .char-card h3 {
+      color: #ad1457;
+      font-size: 1.3rem;
+      margin-bottom: 5px;
+    }
+
+    .char-card p {
+      color: #e91e63;
+      font-size: 0.95rem;
+    }
+
+    /* The enter button */
+    .enter-btn {
+      font-family: 'Bubblegum Sans', cursive;
+      font-size: 1.6rem;
+      padding: 18px 50px;
+      background: linear-gradient(135deg, #e91e63, #ad1457);
+      color: white;
+      border: none;
+      border-radius: 50px;
+      cursor: pointer;
+      box-shadow: 0 6px 20px rgba(233, 30, 99, 0.4);
+      transition: transform 0.2s, box-shadow 0.2s;
+      z-index: 1;
+      animation: pulse 1.5s ease-in-out infinite;
+    }
+
+    .enter-btn:hover {
+      transform: scale(1.08);
+      box-shadow: 0 8px 30px rgba(233, 30, 99, 0.5);
+    }
+
+    @keyframes pulse {
+      0%, 100% { box-shadow: 0 6px 20px rgba(233, 30, 99, 0.4); }
+      50% { box-shadow: 0 6px 35px rgba(233, 30, 99, 0.7); }
+    }
+
+    .footer-note {
+      margin-top: 30px;
+      color: #c2185b;
+      font-size: 0.9rem;
+      z-index: 1;
+    }
+
+    /* ===== JUMPSCARE ===== */
+    .jumpscare-layer {
+      position: fixed;
+      top: 0; left: 0;
+      width: 100%; height: 100%;
+      background: #000;
+      z-index: 9999;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      flex-direction: column;
+    }
+
+    .jumpscare-layer.active {
+      display: flex;
+    }
+
+    /* Huggy Wuggy CSS Art */
+    .huggy {
+      position: relative;
+      width: 420px;
+      height: 420px;
+      animation: jumpscare-in 0.15s ease-out forwards, shake 0.08s linear infinite;
+      transform: scale(0);
+    }
+
+    @keyframes jumpscare-in {
+      0% { transform: scale(0) rotate(-20deg); }
+      70% { transform: scale(1.3) rotate(5deg); }
+      100% { transform: scale(1) rotate(0deg); }
+    }
+
+    @keyframes shake {
+      0% { translate: 0 0; }
+      25% { translate: -8px 5px; }
+      50% { translate: 6px -8px; }
+      75% { translate: -5px 6px; }
+      100% { translate: 7px -4px; }
+    }
+
+    /* Huggy face */
+    .huggy-face {
+      position: absolute;
+      width: 300px;
+      height: 300px;
+      background: #1a5fb4;
+      border-radius: 50% 50% 45% 45%;
+      top: 20px;
+      left: 50%;
+      transform: translateX(-50%);
+      box-shadow: 0 0 60px rgba(26, 95, 180, 0.8), inset 0 -20px 40px rgba(0,0,0,0.3);
+    }
+
+    /* Eyes */
+    .huggy-eye {
+      position: absolute;
+      width: 80px;
+      height: 90px;
+      background: #000;
+      border-radius: 50%;
+      top: 70px;
+      box-shadow: inset 0 0 20px rgba(255,0,0,0.3);
+    }
+
+    .huggy-eye.left { left: 40px; }
+    .huggy-eye.right { right: 40px; }
+
+    .huggy-eye::after {
+      content: '';
+      position: absolute;
+      width: 35px;
+      height: 35px;
+      background: #ff1744;
+      border-radius: 50%;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      box-shadow: 0 0 25px #ff1744, 0 0 50px #ff1744;
+      animation: eye-glow 0.3s ease-in-out infinite alternate;
+    }
+
+    @keyframes eye-glow {
+      0% { box-shadow: 0 0 25px #ff1744, 0 0 50px #ff1744; }
+      100% { box-shadow: 0 0 35px #ff1744, 0 0 70px #ff1744, 0 0 100px rgba(255,23,68,0.5); }
+    }
+
+    /* Mouth - wide terrifying grin */
+    .huggy-mouth {
+      position: absolute;
+      width: 220px;
+      height: 100px;
+      bottom: 30px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: #000;
+      border-radius: 0 0 110px 110px;
+      overflow: hidden;
+      box-shadow: inset 0 -10px 30px rgba(139, 0, 0, 0.5);
+    }
+
+    /* Teeth */
+    .teeth-top, .teeth-bottom {
+      position: absolute;
+      width: 100%;
+      display: flex;
+      justify-content: center;
+      gap: 2px;
+    }
+
+    .teeth-top { top: 0; }
+    .teeth-bottom { bottom: 0; }
+
+    .tooth {
+      width: 18px;
+      height: 28px;
+      background: #fff;
+      clip-path: polygon(50% 100%, 0 0, 100% 0);
+    }
+
+    .teeth-bottom .tooth {
+      clip-path: polygon(50% 0, 0 100%, 100% 100%);
+    }
+
+    .tongue {
+      position: absolute;
+      width: 60px;
+      height: 40px;
+      background: #b71c1c;
+      border-radius: 50%;
+      bottom: 15px;
+      left: 50%;
+      transform: translateX(-50%);
+    }
+
+    /* Fur tufts */
+    .fur {
+      position: absolute;
+      width: 0;
+      height: 0;
+    }
+
+    .fur-left {
+      border-left: 30px solid transparent;
+      border-right: 30px solid transparent;
+      border-bottom: 50px solid #1a5fb4;
+      top: 0;
+      left: 50px;
+      transform: rotate(-20deg);
+      filter: brightness(0.8);
+    }
+
+    .fur-right {
+      border-left: 30px solid transparent;
+      border-right: 30px solid transparent;
+      border-bottom: 50px solid #1a5fb4;
+      top: 0;
+      right: 50px;
+      transform: rotate(20deg);
+      filter: brightness(0.8);
+    }
+
+    /* Arms reaching out */
+    .huggy-arm {
+      position: absolute;
+      width: 40px;
+      height: 200px;
+      background: #1565c0;
+      top: 180px;
+      border-radius: 20px;
+      box-shadow: inset -5px 0 15px rgba(0,0,0,0.3);
+    }
+
+    .huggy-arm.left {
+      left: -30px;
+      transform: rotate(25deg);
+      transform-origin: top center;
+      animation: arm-reach 0.4s ease-in-out infinite alternate;
+    }
+
+    .huggy-arm.right {
+      right: -30px;
+      transform: rotate(-25deg);
+      transform-origin: top center;
+      animation: arm-reach 0.4s ease-in-out infinite alternate-reverse;
+    }
+
+    @keyframes arm-reach {
+      0% { transform: rotate(25deg); }
+      100% { transform: rotate(35deg); }
+    }
+
+    .huggy-arm.right {
+      animation-name: arm-reach-r;
+    }
+
+    @keyframes arm-reach-r {
+      0% { transform: rotate(-25deg); }
+      100% { transform: rotate(-35deg); }
+    }
+
+    /* Claws */
+    .claw {
+      position: absolute;
+      bottom: -15px;
+      width: 12px;
+      height: 25px;
+      background: #0d47a1;
+      border-radius: 0 0 50% 50%;
+    }
+
+    .claw:nth-child(1) { left: 2px; transform: rotate(-15deg); }
+    .claw:nth-child(2) { left: 14px; }
+    .claw:nth-child(3) { left: 26px; transform: rotate(15deg); }
+
+    /* Screen flash */
+    .flash {
+      position: fixed;
+      top: 0; left: 0;
+      width: 100%; height: 100%;
+      background: white;
+      z-index: 10000;
+      display: none;
+      animation: flash-anim 0.15s linear forwards;
+    }
+
+    .flash.active {
+      display: block;
+    }
+
+    @keyframes flash-anim {
+      0% { opacity: 1; }
+      100% { opacity: 0; }
+    }
+
+    /* Red vignette */
+    .vignette {
+      position: fixed;
+      top: 0; left: 0;
+      width: 100%; height: 100%;
+      z-index: 10001;
+      pointer-events: none;
+      display: none;
+      background: radial-gradient(ellipse at center, transparent 40%, rgba(139,0,0,0.6) 100%);
+      animation: vignette-pulse 0.5s ease-in-out infinite alternate;
+    }
+
+    .vignette.active {
+      display: block;
+    }
+
+    @keyframes vignette-pulse {
+      0% { opacity: 0.7; }
+      100% { opacity: 1; }
+    }
+
+    /* Scare text */
+    .scare-text {
+      font-family: 'Creepster', cursive;
+      color: #ff1744;
+      font-size: 2rem;
+      text-shadow: 0 0 20px #ff1744, 0 0 40px rgba(255,23,68,0.5);
+      margin-top: 20px;
+      animation: text-flicker 0.2s linear infinite;
+      letter-spacing: 8px;
+    }
+
+    @keyframes text-flicker {
+      0% { opacity: 1; }
+      30% { opacity: 0.4; }
+      60% { opacity: 1; }
+      80% { opacity: 0.6; }
+      100% { opacity: 1; }
+    }
+
+    /* After scare - dark page */
+    .after-scare {
+      position: fixed;
+      top: 0; left: 0;
+      width: 100%; height: 100%;
+      background: #0a0a0a;
+      z-index: 9998;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      flex-direction: column;
+    }
+
+    .after-scare.active {
+      display: flex;
+    }
+
+    .after-msg {
+      font-family: 'Creepster', cursive;
+      color: #b71c1c;
+      font-size: 2.5rem;
+      text-shadow: 0 0 30px rgba(183,28,28,0.5);
+      animation: fade-in 2s ease-in forwards;
+      opacity: 0;
+      text-align: center;
+      padding: 20px;
+    }
+
+    .replay-btn {
+      font-family: 'Creepster', cursive;
+      font-size: 1.2rem;
+      padding: 12px 35px;
+      background: transparent;
+      color: #f44336;
+      border: 2px solid #f44336;
+      border-radius: 8px;
+      cursor: pointer;
+      margin-top: 30px;
+      opacity: 0;
+      animation: fade-in 2s ease-in 1.5s forwards;
+      transition: background 0.3s, color 0.3s;
+    }
+
+    .replay-btn:hover {
+      background: #f44336;
+      color: #000;
+    }
+
+    @keyframes fade-in {
+      to { opacity: 1; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Floating stars background -->
+  <div class="stars" id="stars"></div>
+
+  <!-- ===== CALM PAGE ===== -->
+  <div class="calm-page" id="calmPage">
+    <h1 class="title">Poppy Playtime Fan Page!</h1>
+    <p class="subtitle">Meet your favorite toy friends from Playtime Co.!</p>
+
+    <div class="characters">
+      <div class="char-card">
+        <span class="char-icon">🧸</span>
+        <h3>Huggy Wuggy</h3>
+        <p>Everyone's favorite huggable friend!</p>
+      </div>
+      <div class="char-card">
+        <span class="char-icon">🌸</span>
+        <h3>Poppy</h3>
+        <p>The prettiest doll in the factory!</p>
+      </div>
+      <div class="char-card">
+        <span class="char-icon">🕷️</span>
+        <h3>Mommy Long Legs</h3>
+        <p>She just wants to play games!</p>
+      </div>
+      <div class="char-card">
+        <span class="char-icon">😺</span>
+        <h3>CatNap</h3>
+        <p>The sleepiest kitty around!</p>
+      </div>
+    </div>
+
+    <button class="enter-btn" id="enterBtn">Click to See a Surprise! 🎁</button>
+    <p class="footer-note">A fun page for Poppy Playtime fans everywhere!</p>
+  </div>
+
+  <!-- ===== JUMPSCARE ===== -->
+  <div class="flash" id="flash"></div>
+  <div class="vignette" id="vignette"></div>
+
+  <div class="jumpscare-layer" id="jumpscareLayer">
+    <div class="huggy">
+      <!-- Fur tufts -->
+      <div class="fur fur-left"></div>
+      <div class="fur fur-right"></div>
+
+      <!-- Arms -->
+      <div class="huggy-arm left">
+        <div class="claw"></div>
+        <div class="claw"></div>
+        <div class="claw"></div>
+      </div>
+      <div class="huggy-arm right">
+        <div class="claw"></div>
+        <div class="claw"></div>
+        <div class="claw"></div>
+      </div>
+
+      <!-- Face -->
+      <div class="huggy-face">
+        <div class="huggy-eye left"></div>
+        <div class="huggy-eye right"></div>
+        <div class="huggy-mouth">
+          <div class="teeth-top">
+            <div class="tooth"></div>
+            <div class="tooth"></div>
+            <div class="tooth"></div>
+            <div class="tooth"></div>
+            <div class="tooth"></div>
+            <div class="tooth"></div>
+            <div class="tooth"></div>
+            <div class="tooth"></div>
+            <div class="tooth"></div>
+            <div class="tooth"></div>
+          </div>
+          <div class="tongue"></div>
+          <div class="teeth-bottom">
+            <div class="tooth"></div>
+            <div class="tooth"></div>
+            <div class="tooth"></div>
+            <div class="tooth"></div>
+            <div class="tooth"></div>
+            <div class="tooth"></div>
+            <div class="tooth"></div>
+            <div class="tooth"></div>
+            <div class="tooth"></div>
+            <div class="tooth"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="scare-text">I SEE YOU</div>
+  </div>
+
+  <!-- ===== AFTER SCARE ===== -->
+  <div class="after-scare" id="afterScare">
+    <div class="after-msg">You can't escape Playtime Co.</div>
+    <button class="replay-btn" id="replayBtn">Play Again?</button>
+  </div>
+
+  <script>
+    // Generate floating stars
+    const starsContainer = document.getElementById('stars');
+    const emojis = ['⭐', '✨', '🌟', '💖', '🎀', '🌈'];
+    for (let i = 0; i < 20; i++) {
+      const star = document.createElement('span');
+      star.classList.add('star');
+      star.textContent = emojis[Math.floor(Math.random() * emojis.length)];
+      star.style.left = Math.random() * 100 + '%';
+      star.style.top = Math.random() * 100 + '%';
+      star.style.animationDelay = Math.random() * 4 + 's';
+      star.style.animationDuration = (3 + Math.random() * 3) + 's';
+      starsContainer.appendChild(star);
+    }
+
+    // Web Audio API - generate a scream sound
+    function playScreamSound() {
+      const ctx = new (window.AudioContext || window.webkitAudioContext)();
+
+      // Harsh noise burst
+      const duration = 2.5;
+      const sampleRate = ctx.sampleRate;
+      const buffer = ctx.createBuffer(1, sampleRate * duration, sampleRate);
+      const data = buffer.getChannelData(0);
+
+      for (let i = 0; i < data.length; i++) {
+        const t = i / sampleRate;
+        // Layered harsh frequencies for a scream effect
+        const scream = Math.sin(t * 800 * Math.PI * 2) * 0.3
+          + Math.sin(t * 1200 * Math.PI * 2) * 0.2
+          + Math.sin(t * 350 * Math.PI * 2) * 0.3
+          + (Math.random() * 2 - 1) * 0.4;
+        // Envelope: sharp attack, sustain, then fade
+        let envelope = 1;
+        if (t < 0.01) envelope = t / 0.01;
+        if (t > 1.5) envelope = Math.max(0, 1 - (t - 1.5) / 1.0);
+        data[i] = scream * envelope;
+      }
+
+      const source = ctx.createBufferSource();
+      source.buffer = buffer;
+
+      const gain = ctx.createGain();
+      gain.gain.value = 0.7;
+
+      // Distortion
+      const distortion = ctx.createWaveShaper();
+      const curve = new Float32Array(256);
+      for (let i = 0; i < 256; i++) {
+        const x = (i * 2) / 256 - 1;
+        curve[i] = (Math.PI + 40) * x / (Math.PI + 40 * Math.abs(x));
+      }
+      distortion.curve = curve;
+
+      source.connect(distortion);
+      distortion.connect(gain);
+      gain.connect(ctx.destination);
+      source.start();
+
+      return ctx;
+    }
+
+    // Jumpscare trigger
+    const enterBtn = document.getElementById('enterBtn');
+    const calmPage = document.getElementById('calmPage');
+    const jumpscareLayer = document.getElementById('jumpscareLayer');
+    const flash = document.getElementById('flash');
+    const vignette = document.getElementById('vignette');
+    const afterScare = document.getElementById('afterScare');
+    const replayBtn = document.getElementById('replayBtn');
+
+    let audioCtx = null;
+
+    enterBtn.addEventListener('click', () => {
+      // Hide calm page
+      calmPage.style.display = 'none';
+      starsContainer.style.display = 'none';
+
+      // White flash
+      flash.classList.add('active');
+      setTimeout(() => flash.classList.remove('active'), 150);
+
+      // Show jumpscare
+      jumpscareLayer.classList.add('active');
+      vignette.classList.add('active');
+
+      // Play scream
+      audioCtx = playScreamSound();
+
+      // Shake the whole page
+      document.body.style.animation = 'shake 0.08s linear infinite';
+
+      // After 2.5 seconds, transition to after-scare
+      setTimeout(() => {
+        jumpscareLayer.classList.remove('active');
+        vignette.classList.remove('active');
+        document.body.style.animation = '';
+        afterScare.classList.add('active');
+      }, 2500);
+    });
+
+    // Replay
+    replayBtn.addEventListener('click', () => {
+      if (audioCtx) {
+        audioCtx.close();
+        audioCtx = null;
+      }
+      afterScare.classList.remove('active');
+      calmPage.style.display = 'flex';
+      starsContainer.style.display = 'block';
+    });
+  </script>
+</body>
+</html>
